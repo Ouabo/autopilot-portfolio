@@ -50,7 +50,9 @@ st.markdown("""
 .problbl{display:flex;justify-content:space-between;font-size:0.74rem;color:#94A3B8}
 .note{font-size:0.8rem;color:#94A3B8}
 .stTabs [data-baseweb="tab-list"]{gap:6px;flex-wrap:wrap;border-bottom:1px solid rgba(148,163,184,0.16)}
-.stTabs [data-baseweb="tab"]{padding:8px 14px;font-weight:600}
+.stTabs [data-baseweb="tab"]{padding:8px 14px;font-weight:600;border-bottom:2px solid transparent}
+.stTabs [data-baseweb="tab-highlight"]{display:none}
+.stTabs [data-baseweb="tab"][aria-selected="true"]{border-bottom:2px solid #60A5FA}
 .feed{border-left:2px solid rgba(148,163,184,0.22);margin-left:6px;padding-left:18px}
 .feed-row{position:relative;padding:5px 0 9px}
 .feed-row:before{content:"";position:absolute;left:-24px;top:11px;width:10px;height:10px;border-radius:50%;
@@ -155,7 +157,7 @@ with tabs[0]:
     inv = meta.get("invested_share_pct")
     c[2].metric("Invested in the ETF basket", f"{inv:.0f}%" if inv is not None else "n/a", "rest in cash",
                 delta_color="off", delta_arrow="off", help="Share of the normal stock allocation the bot holds right now.")
-    c[3].metric("Market mood", mood.get("label", "n/a"), f"as of {mood.get('as_of', '')}", delta_color="off", delta_arrow="off",
+    c[3].metric("Market mood", mood.get("label", "n/a"), f"as of {pd.Timestamp(mood['as_of']):%d %b}" if mood.get("as_of") else "", delta_color="off", delta_arrow="off",
                 help="The bot's reading of the S&P 500: calm, choppy or stressed, from recent price swings.")
 
     left, right = st.columns([2.1, 1], gap="large")
@@ -402,6 +404,13 @@ with tabs[4]:
         c[2].metric("Cash", f"{r['cash_pct']:.0f}%", "of the paper portfolio", delta_color="off", delta_arrow="off")
     if not pp.empty:
         st.markdown("##### Paper portfolio")
+        waiting = pp[pp["weight_pct"].isna()]
+        pp = pp[pp["weight_pct"].notna()]
+        if len(waiting):
+            st.markdown(card("Waiting for the next US market open (15:30 Berlin)", ", ".join(waiting["stock"]),
+                             "Buy orders placed after the evening scan; they fill when the market opens."),
+                        unsafe_allow_html=True)
+    if not pp.empty:
         st.dataframe(pp.rename(columns={"stock": "Stock", "weight_pct": "Share", "profit_pct": "Profit/loss",
                                         "room_to_stop_pct": "Room before the stop", "stop": "8% stop",
                                         "next_results": "Next results"}),
