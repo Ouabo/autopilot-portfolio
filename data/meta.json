@@ -1,0 +1,53 @@
+{
+ "updated_at": "2026-12-02 00:25",
+ "timezone": "Europe/Berlin",
+ "status": "running",
+ "market_mood": {
+  "label": "Choppy",
+  "probabilities_pct": {
+   "calm": 37.72633335307852,
+   "choppy": 51.64788886660177,
+   "stressed": 10.62577778031969
+  },
+  "as_of": "2026-11-30"
+ },
+ "invested_share_pct": 63.55,
+ "options_this_month": "Waiting for a better premium",
+ "crypto": {
+  "target_btc_pct": 25.34072146115427,
+  "target_eth_pct": 19.176812612744087,
+  "risk_brake_pct": 52.718603016210785,
+  "drawdown_pct": -11.820349245947304,
+  "trading": true
+ },
+ "crypto_moods": {
+  "BTC": "Calm",
+  "ETH": "Calm"
+ },
+ "filter_fix_date": "2026-11-20",
+ "next_checks": [
+  {
+   "at": "2026-12-02 01:00",
+   "what": "Crypto check"
+  },
+  {
+   "at": "2026-12-02 05:00",
+   "what": "Crypto check"
+  },
+  {
+   "at": "2026-12-02 09:00",
+   "what": "Crypto check"
+  },
+  {
+   "at": "2026-12-02 13:00",
+   "what": "Crypto check"
+  }
+ ],
+ "options_stats": {
+  "trades": 2,
+  "won": 2,
+  "win_rate_pct": 100.0,
+  "avg_premium_pct_of_risk": 4.526839062921536,
+  "break_even_win_rate_pct": 95.6692088811788
+ }
+}

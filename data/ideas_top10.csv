@@ -1,0 +1,11 @@
+rank,stock,trend,news,score,next_results,scan_time
+1,DIS,Very strong,Positive,1.18,01 Feb,2026-12-01 22:31
+2,EL,Very strong,Positive,1.02,03 Feb,2026-12-01 22:31
+3,PANW,Very strong,Slightly positive,0.98,15 Feb,2026-12-01 22:31
+4,TSLA,Strong,Positive,0.75,"26 Jan, after close",2026-12-01 22:31
+5,AMGN,Strong,Positive,0.62,"01 Feb, after close",2026-12-01 22:31
+6,EMR,Strong,Positive,0.59,01 Feb,2026-12-01 22:31
+7,UPS,Strong,Slightly positive,0.57,"26 Jan, after close",2026-12-01 22:31
+8,LLY,Strong,Positive,0.55,"02 Feb, before open",2026-12-01 22:31
+9,EOG,Positive,Positive,0.55,"22 Feb, after close",2026-12-01 22:31
+10,GILD,Strong,Slightly positive,0.54,"08 Feb, after close",2026-12-01 22:31
