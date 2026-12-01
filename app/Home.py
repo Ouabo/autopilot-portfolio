@@ -136,7 +136,7 @@ st.markdown(
 st.caption("Paper trading with practice money and real market prices. Figures are percentages only. "
            "This is a research showcase, not investment advice.")
 
-tabs = st.tabs(["Overview", "Stocks & ETFs", "Crypto", "Options income", "Stock ideas", "Activity", "About"])
+tabs = st.tabs(["Overview", "Markets", "Stocks & ETFs", "Crypto", "Options income", "Stock ideas", "Activity", "About"])
 
 
 # ── overview ──────────────────────────────────────────────────────────────────
@@ -223,9 +223,102 @@ with tabs[0]:
             st.plotly_chart(fig, use_container_width=True, config=CFG)
 
 
-# ── stocks & ETFs ─────────────────────────────────────────────────────────────
+# ── markets: price charts with the bot's buys and sells ───────────────────────
+
+MKT_NAMES = {"SPY": "S&P 500 (SPY)", "QQQ": "Nasdaq-100 (QQQ)", "DBC": "Commodities (DBC)", "NVDA": "NVIDIA",
+             "BTC": "Bitcoin", "ETH": "Ethereum"}
 
 with tabs[1]:
+    bars = load_csv("market_bars.csv", ("date",))
+    moods = load_csv("market_moods.csv", ("date",))
+    fills = load_csv("bot_fills.csv", ("date",))
+    if bars.empty:
+        st.info("No market data in this snapshot.")
+    else:
+        c1, c2 = st.columns([3, 2])
+        with c1:
+            sym = st.segmented_control("Asset", [s for s in MKT_NAMES if s in set(bars["symbol"])], default="SPY",
+                                       format_func=lambda s: s, key="mk_sym", label_visibility="collapsed") or "SPY"
+        with c2:
+            rng = st.segmented_control("Range", ["1M", "3M", "6M", "1Y"], default="6M", key="mk_rng",
+                                       label_visibility="collapsed") or "6M"
+        days = {"1M": 31, "3M": 92, "6M": 183, "1Y": 365}[rng]
+        crypto = sym in ("BTC", "ETH")
+        b = bars[bars["symbol"] == sym].set_index("date").sort_index()
+        b["ma20"] = b["close"].rolling(20).mean()
+        b["ma50"] = b["close"].rolling(50).mean()
+        start = b.index.max() - pd.Timedelta(days=days)
+        d = b[b.index >= start]
+        last, prev = float(d["close"].iloc[-1]), float(d["close"].iloc[-2])
+        chg, rchg = last / prev - 1, last / float(d["close"].iloc[0]) - 1
+        st.markdown(
+            f"<div style='display:flex;align-items:baseline;gap:14px;flex-wrap:wrap'>"
+            f"<span style='font-size:1.35rem;font-weight:700'>{MKT_NAMES[sym]}</span>"
+            f"<span style='font-size:1.25rem;font-weight:650'>{last:,.2f}</span>"
+            f"<span style='color:{UP if chg >= 0 else DOWN};font-weight:650'>{chg:+.2%} last day</span>"
+            f"<span style='color:{UP if rchg >= 0 else DOWN};font-weight:650'>{rchg:+.1%} over {rng}</span></div>",
+            unsafe_allow_html=True)
+
+        fig = make_subplots(rows=2, cols=1, shared_xaxes=True, row_heights=[0.8, 0.2], vertical_spacing=0.03)
+        fig.add_trace(go.Candlestick(x=d.index, open=d["open"], high=d["high"], low=d["low"], close=d["close"],
+                                     name="Price", whiskerwidth=0,
+                                     increasing=dict(line=dict(color=UP, width=1), fillcolor=UP),
+                                     decreasing=dict(line=dict(color=DOWN, width=1), fillcolor=DOWN)), 1, 1)
+        fig.add_trace(go.Scatter(x=d.index, y=d["ma20"], name="20-day average", line=dict(color=AMBER, width=1.3)),
+                      1, 1)
+        fig.add_trace(go.Scatter(x=d.index, y=d["ma50"], name="50-day average", line=dict(color="#A78BFA", width=1.3)),
+                      1, 1)
+        # mood bands: choppy / stressed days (stocks follow the S&P 500 filter, coins their own)
+        m = moods[(moods["market"] == (sym if crypto else "SPY")) & (moods["date"] >= start)].sort_values("date")
+        shown = set()
+        if len(m):
+            seg_start, cur = m["date"].iloc[0], m["mood"].iloc[0]
+            pts = list(zip(m["date"], m["mood"]))[1:] + [(m["date"].iloc[-1] + pd.Timedelta(days=1), None)]
+            for t, v in pts:
+                if v != cur:
+                    if cur in ("Choppy", "Stressed"):
+                        fig.add_vrect(x0=(seg_start - pd.Timedelta(hours=12)).strftime("%Y-%m-%d %H:%M"),
+                                      x1=(t - pd.Timedelta(hours=12)).strftime("%Y-%m-%d %H:%M"),
+                                      fillcolor=rgba(MOOD_COL[cur], 0.18), line_width=0, layer="below",
+                                      row=1, col=1, exclude_empty_subplots=False)
+                        shown.add(cur)
+                    seg_start, cur = t, v
+        f = fills[(fills["symbol"] == sym) & (fills["date"] >= start)] if not fills.empty else fills
+        for side, marker, col, name in (("buy", "triangle-up", UP, "Bot bought"), ("sell", "triangle-down", DOWN,
+                                                                                     "Bot sold")):
+            g = f[f["side"] == side] if len(f) else f
+            if len(g):
+                fig.add_trace(go.Scatter(
+                    x=g["date"], y=g["avg_price"], mode="markers", name=name,
+                    marker=dict(symbol=marker, size=12, color=col, line=dict(color=BG, width=1.5)),
+                    hovertemplate=f"{name} on %{{x|%d %b}} at about %{{y:,.2f}}<extra></extra>"), 1, 1)
+        for mname in ("Choppy", "Stressed"):
+            if mname in shown:
+                fig.add_trace(go.Scatter(x=[d.index[0].strftime("%Y-%m-%d")], y=[None], mode="markers",
+                                         name=f"{mname} market", hoverinfo="skip",
+                                         marker=dict(symbol="square", size=12, color=rgba(MOOD_COL[mname], 0.4))),
+                              1, 1)
+        vol_col = [rgba(UP, 0.45) if c >= o else rgba(DOWN, 0.45) for c, o in zip(d["close"], d["open"])]
+        fig.add_trace(go.Bar(x=d.index, y=d["volume"], marker_color=vol_col, showlegend=False,
+                             hovertemplate="Volume %{y:,.0f}<extra></extra>"), 2, 1)
+        style(fig, 560)
+        fig.update_layout(hovermode="x unified", xaxis_rangeslider_visible=False, bargap=0.15)
+        fig.update_xaxes(type="date")
+        lo, hi = float(d["low"].min()), float(d["high"].max())
+        fig.update_yaxes(range=[lo - (hi - lo) * 0.06, hi + (hi - lo) * 0.06], tickformat=",.0f" if hi > 100 else
+                         ",.2f", row=1, col=1)
+        fig.update_yaxes(showticklabels=False, showgrid=False, row=2, col=1)
+        if not crypto:
+            missing = pd.date_range(d.index.min(), d.index.max(), freq="D").difference(d.index)
+            fig.update_xaxes(rangebreaks=[dict(values=missing.strftime("%Y-%m-%d").tolist())])
+        st.plotly_chart(fig, use_container_width=True, config=CFG)
+        st.caption("Daily candles: green if the price closed higher than it opened, red if lower. Triangles mark "
+                   "the days the bot bought or sold (practice money). Shaded bands mark days when the bot judged "
+                   "the market choppy or stressed and invested less.")
+
+# ── stocks & ETFs ─────────────────────────────────────────────────────────────
+
+with tabs[2]:
     st.markdown("##### Does the bot's market-mood timing beat simply holding?")
     st.markdown("The bot holds a fixed basket of four funds and changes **how much** it keeps invested: "
                 "fully invested when markets are calm, less when they turn choppy or stressed. "
@@ -274,7 +367,7 @@ with tabs[1]:
 
 # ── crypto ────────────────────────────────────────────────────────────────────
 
-with tabs[2]:
+with tabs[3]:
     ci = load_csv("crypto_index.csv", ("date",))
     ch = load_csv("crypto_holdings.csv")
     cr = meta.get("crypto", {})
@@ -320,7 +413,7 @@ with tabs[2]:
 
 # ── options ───────────────────────────────────────────────────────────────────
 
-with tabs[3]:
+with tabs[4]:
     st.markdown("Once a month, on a calm day, the bot may sell an **iron condor** on the S&P 500 (SPY): it "
                 "receives a small payment up front and keeps it if SPY stays inside a price range until expiry. "
                 "The loss is capped if it doesn't. Every trade needs the owner's confirmation.")
@@ -390,7 +483,7 @@ with tabs[3]:
 
 # ── stock ideas ───────────────────────────────────────────────────────────────
 
-with tabs[4]:
+with tabs[5]:
     st.markdown("Every weekday evening a scanner ranks about 100 large US companies by **price trend (60%)** and "
                 "**news tone (40%)** and keeps the top 10. A separate practice portfolio buys each new idea, "
                 "protects it with an **8% trailing stop** (sell if it falls 8% below its best price) and sells "
@@ -457,7 +550,7 @@ with tabs[4]:
 
 # ── activity ──────────────────────────────────────────────────────────────────
 
-with tabs[5]:
+with tabs[6]:
     act, trd = load_csv("activity.csv"), load_csv("trades.csv")
     l, r = st.columns([1.4, 1], gap="large")
     with l:
@@ -490,7 +583,7 @@ with tabs[5]:
 
 # ── about ─────────────────────────────────────────────────────────────────────
 
-with tabs[6]:
+with tabs[7]:
     a, b = st.columns(2, gap="large")
     with a:
         st.markdown(
