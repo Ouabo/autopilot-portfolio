@@ -108,8 +108,8 @@ def card(label: str, value: str, text: str = "", extra: str = "") -> str:
 def fix_marker(fig: go.Figure, fix: str, row=None, col=None) -> None:
     kw = {} if row is None else {"row": row, "col": col}
     fig.add_vline(x=fix, line=dict(color=AMBER, width=1.2, dash="dash"), **kw)
-    fig.add_annotation(x=fix, y=1, yref="paper", text="Filter fixed 20 Nov", showarrow=False, xanchor="left",
-                       xshift=4, yanchor="top", font=dict(color=AMBER, size=11))
+    fig.add_annotation(x=fix, y=1, yref="paper", text="Filter fixed 20 Nov", showarrow=False, xanchor="right",
+                       xshift=-4, yanchor="top", font=dict(color=AMBER, size=11))
 
 
 def since(series: pd.Series, start) -> float:
