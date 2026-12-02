@@ -1,4 +1,12 @@
 time,account,asset,action
+2026-12-02 19:31,Options,SPY options combo,
+2026-12-02 19:30,Stocks & ETFs,DBC,Buy
+2026-12-02 16:15,Stocks & ETFs,NVDA,Buy
+2026-12-02 16:15,Stocks & ETFs,DBC,Buy
+2026-12-02 16:15,Stocks & ETFs,QQQ,Buy
+2026-12-02 16:15,Stocks & ETFs,SPY,Buy
+2026-12-02 13:00,Crypto,ETH,Buy
+2026-12-02 13:00,Crypto,BTC,Sell
 2026-12-01 21:15,Crypto,ETH,Buy
 2026-12-01 21:15,Stocks & ETFs,QQQ,Sell
 2026-12-01 16:15,Stocks & ETFs,NVDA,Buy
