@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-02 00:51",
+ "updated_at": "2026-12-02 01:02",
  "timezone": "Europe/Berlin",
  "status": "running",
  "market_mood": {
@@ -14,10 +14,10 @@
  "invested_share_pct": 63.55,
  "options_this_month": "Waiting for a better premium",
  "crypto": {
-  "target_btc_pct": 25.34072146115427,
-  "target_eth_pct": 19.176812612744087,
-  "risk_brake_pct": 52.718603016210785,
-  "drawdown_pct": -11.820349245947304,
+  "target_btc_pct": 24.388274133303405,
+  "target_eth_pct": 18.456039766647187,
+  "risk_brake_pct": 50.73714038706694,
+  "drawdown_pct": -12.315714903233266,
   "trading": true
  },
  "crypto_moods": {
@@ -26,10 +26,6 @@
  },
  "filter_fix_date": "2026-11-20",
  "next_checks": [
-  {
-   "at": "2026-12-02 01:00",
-   "what": "Crypto check"
-  },
   {
    "at": "2026-12-02 05:00",
    "what": "Crypto check"
@@ -41,6 +37,10 @@
   {
    "at": "2026-12-02 13:00",
    "what": "Crypto check"
+  },
+  {
+   "at": "2026-12-02 16:15",
+   "what": "Daily check"
   }
  ],
  "options_stats": {

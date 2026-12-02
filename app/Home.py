@@ -125,6 +125,13 @@ FIX = pd.Timestamp(meta.get("filter_fix_date", "2026-11-20"))
 
 status = meta.get("status", "unknown")
 scol = UP if status == "running" else AMBER
+try:
+    age_days = (pd.Timestamp.now(tz="Europe/Berlin").tz_localize(None) - pd.Timestamp(meta["updated_at"])).days
+except Exception:
+    age_days = 0
+stale = age_days > 4
+if stale:
+    status, scol = "status unknown", AMBER
 st.markdown(
     f"<div class='top'><div><div class='brand'>Autopilot Portfolio</div>"
     f"<div class='sub'>A rules-based trading bot, run with practice money: an ETF basket that follows the "
@@ -133,8 +140,11 @@ st.markdown(
     f"<span class='pill'>Practice money</span>"
     f"<span class='pill'>Updated {meta.get('updated_at', 'n/a')} (Berlin)</span></div></div>",
     unsafe_allow_html=True)
-st.caption("Paper trading with practice money and real market prices. Figures are percentages only. "
-           "This is a research showcase, not investment advice.")
+if stale:
+    st.warning(f"These figures have not been updated for {age_days} days (last update {meta.get('updated_at')} "
+               "Berlin time). The bot or its computer may be paused; the numbers below may be out of date.")
+st.caption("Paper trading with practice money and real market prices. Figures are percentages only, updated "
+           "every weekday evening. This is a research showcase, not investment advice.")
 
 tabs = st.tabs(["Overview", "Markets", "Stocks & ETFs", "Crypto", "Options income", "Stock ideas", "Activity", "About"])
 
@@ -176,7 +186,18 @@ with tabs[0]:
             fig.add_hline(y=100, line=dict(color=GRID, width=1))
             style(fig, 380)
             fig.update_layout(hovermode="x unified")
+            fig.update_xaxes(range=[acc.index[0], acc.index[-1]])
             st.plotly_chart(fig, use_container_width=True, config=CFG)
+            pre = acc[acc.index <= FIX]
+            if len(pre) > 1:
+                gap = pre["account"].iloc[-1] - pre["basket_no_bot"].iloc[-1]
+                a_fx, b_fx = since(acc["account"], FIX), since(acc["basket_no_bot"], FIX)
+                st.caption(
+                    f"**Why the blue line is lower:** by 20 Nov the account was {abs(gap):.1f} points "
+                    f"{'behind' if gap < 0 else 'ahead of'} the same basket held without the bot. That period ran on "
+                    f"a faulty version of the market-mood filter, and the basket itself changed over time (a gold "
+                    f"fund was phased out); the exact split of the gap is still being reviewed. Since the fix on "
+                    f"20 Nov: account {a_fx:+.1f}%, same basket without the bot {b_fx:+.1f}%.")
     with right:
         probs = mood.get("probabilities_pct", {})
         if probs:
@@ -338,10 +359,10 @@ with tabs[2]:
                                     key="etf_pick", label_visibility="collapsed") or "BASKET"
         d = et[et["asset"] == pick].set_index("date")
         fig = make_subplots(rows=2, cols=1, shared_xaxes=True, row_heights=[0.75, 0.25], vertical_spacing=0.06)
-        fig.add_trace(go.Scatter(x=d.index, y=d["hold"], name="Simply holding",
-                                 line=dict(color=MUTED, width=1.8, dash="dash")), 1, 1)
         fig.add_trace(go.Scatter(x=d.index, y=d["bot"], name="With the bot's timing",
-                                 line=dict(color=ACCENT, width=2.6)), 1, 1)
+                                 line=dict(color=ACCENT, width=3.2)), 1, 1)
+        fig.add_trace(go.Scatter(x=d.index, y=d["hold"], name="Simply holding",
+                                 line=dict(color=AMBER, width=1.6, dash="dash")), 1, 1)
         fig.add_trace(go.Scatter(x=d.index, y=d["invested_pct"], name="Invested", fill="tozeroy", showlegend=False,
                                  line=dict(color=rgba(ACCENT, 0.8), width=1, shape="hv"),
                                  fillcolor=rgba(ACCENT, 0.18)), 2, 1)
@@ -353,8 +374,9 @@ with tabs[2]:
         fig.update_yaxes(title_text="100 = start", row=1, col=1)
         fig.update_yaxes(title_text="Invested", ticksuffix="%", range=[0, 105], row=2, col=1)
         st.plotly_chart(fig, use_container_width=True, config=CFG)
-        st.caption("Lower panel: how much the bot kept invested each day (the rest was cash). Simulated from the "
-                   "bot's logged daily decisions, without trading costs.")
+        st.caption("While the bot stays 100% invested the two lines lie on top of each other; they only separate "
+                   "when it holds cash (lower panel: how much it kept invested each day). Simulated from the bot's "
+                   "logged daily decisions, without trading costs.")
         pct = st.column_config.NumberColumn(format="%+.1f%%")
         pts = st.column_config.NumberColumn(format="%+.1f pts")
         st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True, column_config={
@@ -575,10 +597,11 @@ with tabs[6]:
             st.dataframe(trd.rename(columns={"time": "When", "account": "Account", "asset": "Asset",
                                              "action": "Action"}), hide_index=True, use_container_width=True,
                          height=520)
-        nc = meta.get("next_checks", [])
-        if nc:
-            st.markdown("##### Next checks")
-            st.markdown("".join(f"- {x['at'][5:]} · {x['what']}\n" for x in nc))
+        st.markdown("##### When the bot checks (Berlin time)")
+        st.markdown("- **Stocks & ETFs:** weekdays 16:15 (daily check), 17:45, 19:30, 21:15\n"
+                    "- **Crypto:** every day 01:00, 05:00, 09:00, 13:00, plus the weekday stock checks and "
+                    "17:00 / 21:00 at weekends\n"
+                    "- **Stock ideas:** weekdays 22:30 scan; this site updates at about 22:50")
 
 
 # ── about ─────────────────────────────────────────────────────────────────────
