@@ -172,12 +172,12 @@ with tabs[0]:
 
     left, right = st.columns([2.1, 1], gap="large")
     with left:
-        st.markdown("##### Stock account vs the S&P 500 and the same basket without the bot (100 = start)")
+        st.markdown("##### Stock account vs the S&P 500 and today's basket held without the bot (100 = start)")
         if not acc.empty:
             fig = go.Figure()
             fig.add_trace(go.Scatter(x=acc.index, y=acc["account"], name="My stock account",
                                      line=dict(color=ACCENT, width=2.6)))
-            fig.add_trace(go.Scatter(x=acc.index, y=acc["basket_no_bot"], name="Same basket, no bot",
+            fig.add_trace(go.Scatter(x=acc.index, y=acc["basket_no_bot"], name="Today's basket, no bot",
                                      line=dict(color="#E2E8F0", width=1.6, dash="dash")))
             fig.add_trace(go.Scatter(x=acc.index, y=acc["sp500"], name="S&P 500",
                                      line=dict(color=MUTED, width=1.4, dash="dot")))
@@ -193,11 +193,15 @@ with tabs[0]:
                 gap = pre["account"].iloc[-1] - pre["basket_no_bot"].iloc[-1]
                 a_fx, b_fx = since(acc["account"], FIX), since(acc["basket_no_bot"], FIX)
                 st.caption(
-                    f"**Why the blue line is lower:** by 20 Nov the account was {abs(gap):.1f} points "
-                    f"{'behind' if gap < 0 else 'ahead of'} the same basket held without the bot. That period ran on "
-                    f"a faulty version of the market-mood filter, and the basket itself changed over time (a gold "
-                    f"fund was phased out); the exact split of the gap is still being reviewed. Since the fix on "
-                    f"20 Nov: account {a_fx:+.1f}%, same basket without the bot {b_fx:+.1f}%.")
+                    f"**Why the blue line is lower:** by 20 Nov the account was {abs(gap):.1f} points behind today's "
+                    f"basket. Breakdown in points, rebuilt from every trade: **different holdings −6.6**: the account "
+                    f"held only the S&P 500 in August, added the Nasdaq-100 and a short-lived gold position in "
+                    f"September and moved to today's four-fund basket in October, while this line shows today's "
+                    f"basket for the whole period · **options −2.3**: a temporary paper loss on the open November "
+                    f"condor during the 20 Nov sell-off; the trade later expired with its full premium kept · "
+                    f"**cash held −1.5**, incl. −0.8 before the first purchase on 3 Aug · **trade prices +0.7** · "
+                    f"**dividends −0.1** (practice accounts receive none) · compounding +1.1. Since the fix on 20 Nov: "
+                    f"account {a_fx:+.1f}%, today's basket without the bot {b_fx:+.1f}%.")
     with right:
         probs = mood.get("probabilities_pct", {})
         if probs:
@@ -376,7 +380,8 @@ with tabs[2]:
         st.plotly_chart(fig, use_container_width=True, config=CFG)
         st.caption("While the bot stays 100% invested the two lines lie on top of each other; they only separate "
                    "when it holds cash (lower panel: how much it kept invested each day). Simulated from the bot's "
-                   "logged daily decisions, without trading costs.")
+                   "logged daily decisions applied to today's basket for the whole period, without trading costs, "
+                   "so it isolates the timing decision.")
         pct = st.column_config.NumberColumn(format="%+.1f%%")
         pts = st.column_config.NumberColumn(format="%+.1f pts")
         st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True, column_config={
