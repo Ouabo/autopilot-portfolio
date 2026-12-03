@@ -1,23 +1,23 @@
 {
- "updated_at": "2026-12-02 22:50",
+ "updated_at": "2026-12-03 22:50",
  "timezone": "Europe/Berlin",
  "status": "running",
  "market_mood": {
   "label": "Calm",
   "probabilities_pct": {
-   "calm": 59.03484498380642,
-   "choppy": 36.11425445812453,
-   "stressed": 4.850900558069
+   "calm": 80.25279771416707,
+   "choppy": 18.2976668475291,
+   "stressed": 1.44953543830383
   },
-  "as_of": "2026-12-01"
+  "as_of": "2026-12-02"
  },
- "invested_share_pct": 77.09,
+ "invested_share_pct": 89.4,
  "options_this_month": "Position open",
  "crypto": {
-  "target_btc_pct": 24.62756799051899,
-  "target_eth_pct": 18.568793210807456,
-  "risk_brake_pct": 51.10153254455141,
-  "drawdown_pct": -12.224616863862147,
+  "target_btc_pct": 19.43707985194835,
+  "target_eth_pct": 14.308301499372911,
+  "risk_brake_pct": 40.0,
+  "drawdown_pct": -15.020257392412006,
   "trading": true
  },
  "crypto_moods": {
@@ -27,19 +27,19 @@
  "filter_fix_date": "2026-11-20",
  "next_checks": [
   {
-   "at": "2026-12-03 01:00",
+   "at": "2026-12-04 01:00",
    "what": "Crypto check"
   },
   {
-   "at": "2026-12-03 05:00",
+   "at": "2026-12-04 05:00",
    "what": "Crypto check"
   },
   {
-   "at": "2026-12-03 09:00",
+   "at": "2026-12-04 09:00",
    "what": "Crypto check"
   },
   {
-   "at": "2026-12-03 13:00",
+   "at": "2026-12-04 13:00",
    "what": "Crypto check"
   }
  ],
