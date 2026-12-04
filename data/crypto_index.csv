@@ -164,6 +164,14 @@ date,series,value
 2026-12-03 17:45:12,My crypto account,85.351
 2026-12-03 19:30:13,My crypto account,84.056
 2026-12-03 21:15:12,My crypto account,85.006
+2026-12-04 01:00:07,My crypto account,84.748
+2026-12-04 05:00:08,My crypto account,84.225
+2026-12-04 09:00:07,My crypto account,83.31
+2026-12-04 13:00:06,My crypto account,83.513
+2026-12-04 16:15:25,My crypto account,83.468
+2026-12-04 17:45:11,My crypto account,83.354
+2026-12-04 19:30:13,My crypto account,83.373
+2026-12-04 21:15:14,My crypto account,83.212
 2026-10-23 00:00:00,"Same mix, no bot",99.53
 2026-10-24 00:00:00,"Same mix, no bot",99.227
 2026-10-25 00:00:00,"Same mix, no bot",98.804
@@ -205,7 +213,8 @@ date,series,value
 2026-11-30 00:00:00,"Same mix, no bot",87.731
 2026-12-01 00:00:00,"Same mix, no bot",87.749
 2026-12-02 00:00:00,"Same mix, no bot",87.39
-2026-12-03 00:00:00,"Same mix, no bot",85.709
+2026-12-03 00:00:00,"Same mix, no bot",85.25
+2026-12-04 00:00:00,"Same mix, no bot",82.975
 2026-10-23 00:00:00,Hold Bitcoin,100.0
 2026-10-24 00:00:00,Hold Bitcoin,99.619
 2026-10-25 00:00:00,Hold Bitcoin,98.736
@@ -247,7 +256,8 @@ date,series,value
 2026-11-30 00:00:00,Hold Bitcoin,73.427
 2026-12-01 00:00:00,Hold Bitcoin,73.544
 2026-12-02 00:00:00,Hold Bitcoin,72.59
-2026-12-03 00:00:00,Hold Bitcoin,66.191
+2026-12-03 00:00:00,Hold Bitcoin,65.063
+2026-12-04 00:00:00,Hold Bitcoin,59.122
 2026-10-23 00:00:00,Hold Ethereum,100.0
 2026-10-24 00:00:00,Hold Ethereum,98.775
 2026-10-25 00:00:00,Hold Ethereum,97.583
@@ -289,4 +299,5 @@ date,series,value
 2026-11-30 00:00:00,Hold Ethereum,69.756
 2026-12-01 00:00:00,Hold Ethereum,69.688
 2026-12-02 00:00:00,Hold Ethereum,68.985
-2026-12-03 00:00:00,Hold Ethereum,68.611
+2026-12-03 00:00:00,Hold Ethereum,67.577
+2026-12-04 00:00:00,Hold Ethereum,62.971

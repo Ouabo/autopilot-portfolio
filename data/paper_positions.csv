@@ -1,11 +1,11 @@
 stock,weight_pct,profit_pct,room_to_stop_pct,stop,next_results
-AMGN,6.31,-0.75,6.8,active,"01 Feb, after close"
-DIS,6.45,-0.08,7.35,active,01 Feb
-EL,6.46,-1.67,5.42,active,03 Feb
-EMR,6.16,-0.6,6.94,active,01 Feb
-EOG,6.44,-3.37,4.04,active,"22 Feb, after close"
-GILD,6.25,-1.7,6.06,active,"08 Feb, after close"
-LLY,4.6,-0.24,6.19,active,"02 Feb, before open"
-PANW,7.69,17.96,6.64,active,15 Feb
-TSLA,5.61,1.57,7.18,active,"26 Jan, after close"
-UPS,6.65,1.66,7.83,active,"26 Jan, after close"
+AMGN,6.41,0.88,7.99,active,"01 Feb, after close"
+DIS,6.43,-0.17,7.26,active,01 Feb
+EL,6.4,-2.5,4.53,active,03 Feb
+EMR,6.07,-2.08,5.35,active,01 Feb
+EOG,6.44,-3.26,4.15,active,"22 Feb, after close"
+GILD,6.36,0.02,7.86,active,"08 Feb, after close"
+LLY,4.7,2.16,7.73,active,"02 Feb, before open"
+PANW,7.74,18.84,7.44,active,15 Feb
+TSLA,5.43,-1.63,3.8,active,"26 Jan, after close"
+UPS,6.69,2.34,6.75,active,"26 Jan, after close"
