@@ -1,11 +1,11 @@
 stock,weight_pct,profit_pct,room_to_stop_pct,stop,next_results
-AMGN,6.41,0.88,7.99,active,"01 Feb, after close"
-DIS,6.43,-0.17,7.26,active,01 Feb
-EL,6.4,-2.5,4.53,active,03 Feb
-EMR,6.07,-2.08,5.35,active,01 Feb
-EOG,6.44,-3.26,4.15,active,"22 Feb, after close"
-GILD,6.36,0.02,7.86,active,"08 Feb, after close"
-LLY,4.7,2.16,7.73,active,"02 Feb, before open"
-PANW,7.74,18.84,7.44,active,15 Feb
-TSLA,5.43,-1.63,3.8,active,"26 Jan, after close"
-UPS,6.69,2.34,6.75,active,"26 Jan, after close"
+AMGN,6.44,0.03,7.08,active,"01 Feb, after close"
+DIS,6.66,2.15,8.56,active,01 Feb
+EL,6.45,-3.0,3.99,active,03 Feb
+EMR,6.0,-4.36,2.89,active,01 Feb
+EOG,6.5,-3.46,3.94,active,"22 Feb, after close"
+GILD,6.37,-0.93,6.83,active,"08 Feb, after close"
+LLY,4.77,2.43,7.9,active,"02 Feb, before open"
+PANW,7.59,15.13,3.71,active,15 Feb
+UPS,6.6,-0.28,4.01,active,"26 Jan, after close"
+REGN,,,,buying at the next US open,
