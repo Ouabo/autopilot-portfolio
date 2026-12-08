@@ -1,5 +1,4 @@
 market,date,mood
-SPY,2025-10-03,Calm
 SPY,2025-10-06,Calm
 SPY,2025-10-07,Calm
 SPY,2025-10-08,Calm
@@ -294,7 +293,7 @@ SPY,2026-12-01,Calm
 SPY,2026-12-02,Calm
 SPY,2026-12-03,Calm
 SPY,2026-12-04,Calm
-BTC,2025-10-03,Calm
+SPY,2026-12-07,Choppy
 BTC,2025-10-04,Calm
 BTC,2025-10-05,Calm
 BTC,2025-10-06,Calm
@@ -724,7 +723,7 @@ BTC,2026-12-03,Choppy
 BTC,2026-12-04,Stressed
 BTC,2026-12-05,Stressed
 BTC,2026-12-06,Stressed
-ETH,2025-10-03,Calm
+BTC,2026-12-07,Stressed
 ETH,2025-10-04,Calm
 ETH,2025-10-05,Calm
 ETH,2025-10-06,Calm
@@ -1154,3 +1153,4 @@ ETH,2026-12-03,Calm
 ETH,2026-12-04,Choppy
 ETH,2026-12-05,Choppy
 ETH,2026-12-06,Choppy
+ETH,2026-12-07,Choppy

@@ -1,11 +1,11 @@
 rank,stock,trend,news,score,next_results,scan_time
-1,PANW,Very strong,Slightly positive,1.35,15 Feb,2026-12-07 22:31
-2,REGN,Very strong,Positive,1.11,"28 Jan, after close",2026-12-07 22:31
-3,FTNT,Very strong,Neutral,1.0,"03 Feb, after close",2026-12-07 22:31
-4,LLY,Strong,Positive,0.86,"02 Feb, before open",2026-12-07 22:31
-5,DIS,Strong,Slightly positive,0.85,01 Feb,2026-12-07 22:31
-6,IBM,Strong,Neutral,0.82,"26 Jan, after close",2026-12-07 22:31
-7,CSCO,Strong,Slightly positive,0.82,09 Feb,2026-12-07 22:31
-8,COST,Strong,Positive,0.68,"⚠️ 10 Dec, after close",2026-12-07 22:31
-9,ACN,Strong,Neutral,0.65,17 Dec,2026-12-07 22:31
-10,PG,Strong,Positive,0.65,"20 Jan, before open",2026-12-07 22:31
+1,PANW,Very strong,Slightly positive,1.44,15 Feb,2026-12-08 22:31
+2,FTNT,Very strong,Positive,1.43,"03 Feb, after close",2026-12-08 22:31
+3,REGN,Very strong,Positive,1.17,"28 Jan, after close",2026-12-08 22:31
+4,IBM,Very strong,Slightly positive,1.17,"26 Jan, after close",2026-12-08 22:31
+5,ACN,Strong,Positive,0.88,17 Dec,2026-12-08 22:31
+6,CSCO,Strong,Positive,0.88,09 Feb,2026-12-08 22:31
+7,LLY,Strong,Slightly positive,0.68,"02 Feb, before open",2026-12-08 22:31
+8,DIS,Strong,Slightly positive,0.67,01 Feb,2026-12-08 22:31
+9,AMGN,Strong,Slightly positive,0.6,"01 Feb, after close",2026-12-08 22:31
+10,PG,Strong,Positive,0.6,"20 Jan, before open",2026-12-08 22:31
