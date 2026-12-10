@@ -1,4 +1,12 @@
 time,check,what_happened
+2026-12-10 21:15,Intraday check,"Portfolio on target, no trades needed"
+2026-12-10 19:30,Intraday check,"Portfolio on target, no trades needed"
+2026-12-10 17:45,Intraday check,Rebalanced the stock basket
+2026-12-10 16:15,Daily market check,Market mood: calm; rebalanced the stock basket
+2026-12-10 13:00,Crypto check,"Crypto on target, no trades needed"
+2026-12-10 09:00,Crypto check,"Crypto on target, no trades needed"
+2026-12-10 05:00,Crypto check,"Crypto on target, no trades needed"
+2026-12-10 01:00,Crypto check,"Crypto on target, no trades needed"
 2026-12-09 21:15,Intraday check,"Portfolio on target, no trades needed"
 2026-12-09 19:30,Intraday check,"Portfolio on target, no trades needed"
 2026-12-09 17:45,Intraday check,"Portfolio on target, no trades needed"
@@ -51,11 +59,3 @@ time,check,what_happened
 2026-12-03 05:00,Crypto check,"Crypto on target, no trades needed"
 2026-12-03 01:00,Crypto check,"Crypto on target, no trades needed"
 2026-12-02 21:15,Intraday check,"Portfolio on target, no trades needed"
-2026-12-02 19:30,Intraday check,Rebalanced the stock basket; options: opened the monthly iron condor
-2026-12-02 17:45,Intraday check,"Portfolio on target, no trades needed; options: proposal not confirmed by the owner in time"
-2026-12-02 16:15,Daily market check,Market mood: calm; rebalanced the stock basket; options: proposal not confirmed by the owner in time
-2026-12-02 13:00,Crypto check,Rebalanced BTC/ETH
-2026-12-02 09:00,Crypto check,Crypto checked; no order (a safety check said wait)
-2026-12-02 05:00,Crypto check,"Crypto on target, no trades needed"
-2026-12-02 01:00,Crypto check,"Crypto on target, no trades needed"
-2026-12-01 21:15,Intraday check,"Rebalanced BTC/ETH; rebalanced the stock basket; options: premium too low, waiting"
