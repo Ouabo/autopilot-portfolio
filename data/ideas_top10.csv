@@ -1,11 +1,11 @@
 rank,stock,trend,news,score,next_results,scan_time
-1,REGN,Very strong,Slightly positive,1.0,"28 Jan, after close",2026-12-10 22:31
-2,DIS,Strong,Positive,0.93,01 Feb,2026-12-10 22:31
-3,SNPS,Strong,Slightly positive,0.87,23 Feb,2026-12-10 22:31
-4,CMCSA,Strong,Neutral,0.85,"27 Jan, after close",2026-12-10 22:31
-5,IBM,Strong,Neutral,0.81,"26 Jan, after close",2026-12-10 22:31
-6,CSCO,Strong,Neutral,0.74,09 Feb,2026-12-10 22:31
-7,FTNT,Strong,Slightly positive,0.67,"03 Feb, after close",2026-12-10 22:31
-8,ABBV,Strong,Positive,0.62,"02 Feb, after close",2026-12-10 22:31
-9,AMGN,Strong,Positive,0.56,"01 Feb, after close",2026-12-10 22:31
-10,COST,Positive,Positive,0.53,"⚠️ 10 Dec, after close",2026-12-10 22:31
+1,IBM,Strong,Positive,1.02,"26 Jan, after close",2026-12-11 22:31
+2,CMCSA,Very strong,Slightly positive,0.99,"27 Jan, after close",2026-12-11 22:31
+3,REGN,Strong,Positive,0.95,"28 Jan, after close",2026-12-11 22:31
+4,SNPS,Strong,Slightly positive,0.94,23 Feb,2026-12-11 22:31
+5,CSCO,Strong,Slightly positive,0.89,09 Feb,2026-12-11 22:31
+6,AVGO,Strong,Neutral,0.85,02 Mar,2026-12-11 22:31
+7,DIS,Strong,Negative,0.78,01 Feb,2026-12-11 22:31
+8,META,Strong,Positive,0.63,"26 Jan, after close",2026-12-11 22:31
+9,CDNS,Positive,Positive,0.51,"16 Feb, after close",2026-12-11 22:31
+10,PANW,Positive,Slightly positive,0.46,15 Feb,2026-12-11 22:31
