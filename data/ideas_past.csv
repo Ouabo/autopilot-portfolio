@@ -1,39 +1,40 @@
 stock,suggested,days,return_pct,sp500_pct,vs_sp500_pts,held_to_today_pct,status
-CDNS,2026-12-11,0,-0.0,0.0,-0.0,-0.0,Still a top pick
-AVGO,2026-12-11,0,0.0,0.0,0.0,0.0,Still a top pick
-CSCO,2026-12-11,0,-0.0,0.0,-0.0,-0.0,Still a top pick
-META,2026-12-11,0,-0.0,0.0,-0.0,-0.0,Still a top pick
-ABBV,2026-12-10,1,-0.77,0.25,-1.03,-0.77,Dropped out of top 10
-FTNT,2026-12-10,1,1.0,0.25,0.75,1.0,Dropped out of top 10
-CMCSA,2026-12-09,2,-2.91,-2.69,-0.22,-2.91,Still a top pick
-SNPS,2026-12-09,2,-4.88,-2.69,-2.2,-4.88,Still a top pick
-PG,2026-12-07,4,-2.1,-2.2,0.1,-2.1,Dropped out of top 10
-PANW,2026-12-07,4,-3.37,-2.2,-1.17,-3.37,Still a top pick
-COST,2026-12-07,4,-4.36,-2.2,-2.17,-4.36,Dropped out of top 10
-IBM,2026-12-03,6,0.23,-4.58,4.81,0.23,Still a top pick
-FTNT,2026-12-03,6,2.31,-2.44,4.76,5.18,Closed: trailing stop
-CSCO,2026-12-03,6,0.37,-1.5,1.87,7.81,Closed: trailing stop
-ACN,2026-12-02,7,1.49,-4.54,6.03,1.49,Dropped out of top 10
-ADI,2026-12-02,7,-6.79,-4.79,-2.0,-3.74,Closed: trailing stop
-TXN,2026-12-02,7,-5.29,-4.79,-0.5,-3.16,Closed: trailing stop
-UPS,2026-12-01,8,-5.67,-4.81,-0.86,-5.32,Closed: trailing stop
-AMGN,2026-12-01,8,0.98,-4.57,5.55,0.98,Dropped out of top 10
-TSLA,2026-12-01,8,-12.81,-2.42,-10.39,-17.3,Closed: trailing stop
-LLY,2026-12-01,8,-1.39,-4.57,3.18,-1.39,Dropped out of top 10
-PANW,2026-12-01,8,1.5,-0.03,1.53,10.34,Closed: trailing stop
-REGN,2026-12-01,8,6.2,-4.57,10.77,6.2,Still a top pick
-DIS,2026-12-01,8,0.53,-4.57,5.09,0.53,Still a top pick
-EL,2026-12-01,8,-6.89,-4.81,-2.08,-5.23,Closed: trailing stop
-EOG,2026-12-01,8,-8.91,-4.57,-4.35,-8.91,Closed: trailing stop
-GILD,2026-12-01,8,-4.66,-4.57,-0.09,-4.66,Dropped out of top 10
-EMR,2026-12-01,8,-10.2,-4.81,-5.39,-9.29,Closed: trailing stop
-EMR,2026-10-07,46,-5.25,-11.25,5.99,-3.09,Closed: trailing stop
-SNPS,2026-10-07,46,-6.85,-0.7,-6.15,-13.44,Closed: trailing stop
-MSFT,2026-10-07,46,-4.64,-5.76,1.12,-16.97,Closed: trailing stop
-COP,2026-10-07,46,4.75,-1.34,6.09,-1.15,Closed: trailing stop
-MDT,2026-10-07,46,12.37,-7.52,19.89,6.72,Closed: trailing stop
-NOW,2026-10-07,46,-20.41,-1.01,-19.4,-45.17,Closed: trailing stop
-FTNT,2026-10-07,46,-10.67,-1.8,-8.87,-8.56,Closed: trailing stop
-ACN,2026-10-07,46,19.55,-0.97,20.52,21.47,Closed: trailing stop
-AMD,2026-10-07,46,-8.07,0.11,-8.18,-34.98,Closed: trailing stop
-CSCO,2026-10-07,46,-8.55,-1.8,-6.75,0.13,Closed: trailing stop
+V,2026-12-14,0,-0.0,0.0,-0.0,-0.0,Still a top pick
+CDNS,2026-12-11,1,1.81,-1.11,2.93,1.81,Still a top pick
+AVGO,2026-12-11,1,-0.76,-1.11,0.35,-0.76,Still a top pick
+CSCO,2026-12-11,1,1.22,-1.11,2.33,1.22,Still a top pick
+META,2026-12-11,1,-4.1,-1.11,-2.99,-4.1,Dropped out of top 10
+ABBV,2026-12-10,2,-2.2,-0.86,-1.34,-2.2,Dropped out of top 10
+FTNT,2026-12-10,2,-1.76,-0.86,-0.9,-1.76,Dropped out of top 10
+CMCSA,2026-12-09,3,-3.9,-3.77,-0.13,-3.9,Still a top pick
+SNPS,2026-12-09,3,-0.83,-3.77,2.94,-0.83,Still a top pick
+PG,2026-12-07,5,-2.29,-3.29,1.0,-2.29,Dropped out of top 10
+PANW,2026-12-07,5,-5.5,-3.29,-2.21,-5.5,Closed: trailing stop
+COST,2026-12-07,5,-5.49,-3.29,-2.2,-5.49,Dropped out of top 10
+IBM,2026-12-03,7,-1.43,-5.65,4.22,-1.43,Still a top pick
+FTNT,2026-12-03,7,2.31,-2.44,4.76,2.3,Closed: trailing stop
+CSCO,2026-12-03,7,0.37,-1.5,1.87,9.12,Closed: trailing stop
+ACN,2026-12-02,8,-0.63,-5.61,4.97,-0.63,Closed: trailing stop
+ADI,2026-12-02,8,-6.79,-4.79,-2.0,-7.09,Closed: trailing stop
+TXN,2026-12-02,8,-5.29,-4.79,-0.5,-8.07,Closed: trailing stop
+UPS,2026-12-01,9,-5.67,-4.81,-0.86,-6.22,Closed: trailing stop
+AMGN,2026-12-01,9,1.51,-5.63,7.15,1.51,Still a top pick
+TSLA,2026-12-01,9,-12.81,-2.42,-10.39,-14.12,Closed: trailing stop
+LLY,2026-12-01,9,-2.22,-5.63,3.41,-2.22,Dropped out of top 10
+PANW,2026-12-01,9,1.5,-0.03,1.53,7.91,Closed: trailing stop
+REGN,2026-12-01,9,5.52,-5.63,11.15,5.52,Still a top pick
+DIS,2026-12-01,9,0.92,-5.63,6.55,0.92,Still a top pick
+EL,2026-12-01,9,-6.89,-4.81,-2.08,-5.77,Closed: trailing stop
+EOG,2026-12-01,9,-8.91,-4.57,-4.35,-9.9,Closed: trailing stop
+GILD,2026-12-01,9,-8.45,-5.63,-2.82,-8.45,Closed: trailing stop
+EMR,2026-12-01,9,-10.2,-4.81,-5.39,-9.28,Closed: trailing stop
+EMR,2026-10-07,47,-5.25,-11.25,5.99,-3.07,Closed: trailing stop
+SNPS,2026-10-07,47,-6.85,-0.7,-6.15,-9.75,Closed: trailing stop
+MSFT,2026-10-07,47,-4.64,-5.76,1.12,-19.18,Closed: trailing stop
+COP,2026-10-07,47,4.75,-1.34,6.09,-3.54,Closed: trailing stop
+MDT,2026-10-07,47,12.37,-7.52,19.89,9.13,Closed: trailing stop
+NOW,2026-10-07,47,-20.41,-1.01,-19.4,-43.4,Closed: trailing stop
+FTNT,2026-10-07,47,-10.67,-1.8,-8.87,-11.07,Closed: trailing stop
+ACN,2026-10-07,47,19.55,-0.97,20.52,18.93,Closed: trailing stop
+AMD,2026-10-07,47,-8.07,0.11,-8.18,-36.8,Closed: trailing stop
+CSCO,2026-10-07,47,-8.55,-1.8,-6.75,1.35,Closed: trailing stop
