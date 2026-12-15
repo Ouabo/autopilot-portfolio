@@ -1,11 +1,11 @@
 rank,stock,trend,news,score,next_results,scan_time
-1,SNPS,Very strong,Positive,1.24,23 Feb,2026-12-14 22:31
-2,AVGO,Very strong,Neutral,0.92,02 Mar,2026-12-14 22:31
-3,CSCO,Strong,Positive,0.9,09 Feb,2026-12-14 22:31
-4,IBM,Strong,Positive,0.86,"26 Jan, after close",2026-12-14 22:31
-5,REGN,Strong,Slightly positive,0.72,"28 Jan, after close",2026-12-14 22:31
-6,DIS,Strong,Neutral,0.7,01 Feb,2026-12-14 22:31
-7,CMCSA,Strong,Slightly positive,0.7,"27 Jan, after close",2026-12-14 22:31
-8,CDNS,Strong,Positive,0.57,"16 Feb, after close",2026-12-14 22:31
-9,V,Positive,Positive,0.46,27 Jan,2026-12-14 22:31
-10,AMGN,Positive,Positive,0.46,"01 Feb, after close",2026-12-14 22:31
+1,AVGO,Very strong,Positive,1.11,02 Mar,2026-12-15 22:31
+2,SNPS,Strong,Slightly positive,0.94,23 Feb,2026-12-15 22:31
+3,CSCO,Strong,Positive,0.83,09 Feb,2026-12-15 22:31
+4,DIS,Strong,Neutral,0.68,01 Feb,2026-12-15 22:31
+5,HUM,Positive,Positive,0.57,"09 Feb, after close",2026-12-15 22:31
+6,REGN,Strong,Slightly positive,0.51,"28 Jan, after close",2026-12-15 22:31
+7,ORCL,Strong,Neutral,0.46,08 Mar,2026-12-15 22:31
+8,IBM,Positive,Slightly positive,0.45,"26 Jan, after close",2026-12-15 22:31
+9,MCD,Positive,Positive,0.43,"09 Feb, after close",2026-12-15 22:31
+10,COST,Positive,Positive,0.43,03 Mar,2026-12-15 22:31
