@@ -1,6 +1,6 @@
 asset,name,weight_pct,today_pct,profit_pct
-Cash,Not invested,48.35,0.0,0.0
-SPY,S&P 500 ETF,17.29,3.1,-0.66
-QQQ,Nasdaq-100 ETF,17.27,3.91,1.49
-DBC,Commodities ETF,13.83,2.03,-0.9
-NVDA,NVIDIA,3.41,10.68,2.56
+Cash,Not invested,61.8,0.0,0.0
+QQQ,Nasdaq-100 ETF,12.8,1.5,3.55
+SPY,S&P 500 ETF,12.73,1.1,0.64
+DBC,Commodities ETF,10.08,-0.07,-0.97
+NVDA,NVIDIA,2.62,2.27,6.39
