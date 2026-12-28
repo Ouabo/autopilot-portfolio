@@ -1,11 +1,11 @@
 stock,weight_pct,profit_pct,room_to_stop_pct,stop,next_results
-AMGN,6.35,-0.97,6.01,active,"01 Feb, after close"
-AVGO,6.64,11.53,7.45,active,02 Mar
-CMCSA,6.93,4.35,8.7,active,"28 Jan, after close"
-CSCO,7.55,11.52,8.1,active,09 Feb
-FTNT,6.74,2.4,7.44,active,"03 Feb, after close"
-HUM,5.8,7.16,6.76,active,"10 Feb, after close"
-IBM,6.64,0.84,8.22,active,"26 Jan, after close"
-ORCL,6.8,1.62,4.19,active,08 Mar
-PANW,6.68,10.1,7.42,active,15 Feb
-REGN,3.5,1.9,6.81,active,"29 Jan, after close"
+AMGN,6.44,-0.04,7.0,active,"01 Feb, after close"
+AVGO,6.56,9.76,5.75,active,02 Mar
+CMCSA,7.0,4.88,9.25,active,"28 Jan, after close"
+CSCO,7.56,11.22,7.8,active,09 Feb
+FTNT,6.7,1.32,6.3,active,"03 Feb, after close"
+HUM,5.84,7.38,6.97,active,"10 Feb, after close"
+IBM,6.65,0.5,7.85,active,"26 Jan, after close"
+ORCL,6.59,-2.02,0.47,active,08 Mar
+PANW,6.58,7.98,5.35,active,15 Feb
+REGN,3.52,2.13,7.06,active,"29 Jan, after close"

@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-25 22:50",
+ "updated_at": "2026-12-28 10:19",
  "timezone": "Europe/Berlin",
  "status": "running",
  "market_mood": {
@@ -14,33 +14,33 @@
  "invested_share_pct": 86.3,
  "options_this_month": "Position open",
  "crypto": {
-  "target_btc_pct": 2.7458997054552574,
-  "target_eth_pct": 23.209385833775002,
+  "target_btc_pct": 15.102247644334799,
+  "target_eth_pct": 17.824239769214444,
   "risk_brake_pct": 40.0,
-  "drawdown_pct": -22.29251472380711,
+  "drawdown_pct": -22.906699817058996,
   "trading": true
  },
  "crypto_moods": {
-  "BTC": "Choppy",
+  "BTC": "Calm",
   "ETH": "Calm"
  },
  "filter_fix_date": "2026-11-20",
  "next_checks": [
   {
-   "at": "2026-12-26 01:00",
+   "at": "2026-12-28 13:00",
    "what": "Crypto check"
   },
   {
-   "at": "2026-12-26 05:00",
-   "what": "Crypto check"
+   "at": "2026-12-28 16:15",
+   "what": "Daily check"
   },
   {
-   "at": "2026-12-26 09:00",
-   "what": "Crypto check"
+   "at": "2026-12-28 17:45",
+   "what": "Intraday check"
   },
   {
-   "at": "2026-12-26 13:00",
-   "what": "Crypto check"
+   "at": "2026-12-28 19:30",
+   "what": "Intraday check"
   }
  ],
  "options_stats": {
@@ -49,5 +49,23 @@
   "win_rate_pct": 100.0,
   "avg_premium_pct_of_risk": 4.526839062921536,
   "break_even_win_rate_pct": 95.6692088811788
- }
+ },
+ "notes": [
+  {
+   "date": "2026-12-28",
+   "text": "Audit of the first month after the filter fix. All automatic runs worked. So far the market-mood timing trails simply holding, for the ETF basket and for crypto. One month proves nothing, so the rules are unchanged and the review is planned for about March 2027."
+  },
+  {
+   "date": "2026-12-28",
+   "text": "The crypto test exchange had glitches: a balance reset on 2 Dec, and on 23 Dec a Bitcoin price about 44% below the real market. The Crypto tab now also scores the bot's decisions on real prices, and a new safety check skips any crypto check where the test-exchange price is more than 5% off the real price."
+  },
+  {
+   "date": "2026-12-28",
+   "text": "No stock or option orders on US market holidays any more (on 26 Nov and 25 Dec, orders waited for days and then filled on an old signal)."
+  },
+  {
+   "date": "2026-12-28",
+   "text": "Stock ideas: added a check on whether the 8% stop helps. A test on all 50 ideas since 7 Oct cannot tell yet (October favoured the stop, December did not), so the stop stays."
+  }
+ ]
 }

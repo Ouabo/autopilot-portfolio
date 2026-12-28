@@ -427,6 +427,37 @@ with tabs[3]:
         st.caption("If the account line stays above 'Same mix, no bot', the bot's timing and risk brake add value. "
                    "The account keeps part of its money in a dollar-pegged coin (USDT), so it falls less than "
                    "Bitcoin or Ethereum in a sell-off and rises less in a rally.")
+    cr_real = load_csv("crypto_real_timing.csv", ("date",))
+    if not cr_real.empty:
+        rr = cr_real[cr_real["period"] == "since_fix"]
+        rs = cr_real[cr_real["period"] == "since_start"]
+        if len(rr) > 1:
+            st.markdown("##### The bot's crypto decisions on real market prices (100 = 20 Nov)")
+            fig = make_subplots(rows=2, cols=1, shared_xaxes=True, row_heights=[0.75, 0.25], vertical_spacing=0.06)
+            fig.add_trace(go.Scatter(x=rr["date"], y=rr["no_timing"], name="Same average crypto share, no timing",
+                                     line=dict(color="#E2E8F0", width=1.8, dash="dash")), 1, 1)
+            fig.add_trace(go.Scatter(x=rr["date"], y=rr["bot"], name="Bot's choices",
+                                     line=dict(color=ACCENT, width=2.6)), 1, 1)
+            fig.add_trace(go.Scatter(x=rr["date"], y=rr["in_crypto_pct"], name="In crypto", fill="tozeroy",
+                                     showlegend=False, line=dict(color=rgba(ACCENT, 0.8), width=1, shape="hv"),
+                                     fillcolor=rgba(ACCENT, 0.18)), 2, 1)
+            fig.add_hline(y=100, line=dict(color=GRID, width=1), row=1, col=1)
+            style(fig, 380)
+            fig.update_layout(hovermode="x unified")
+            fig.update_yaxes(ticksuffix="%", range=[0, 105], row=2, col=1)
+            st.plotly_chart(fig, use_container_width=True, config=CFG)
+            a_, f_ = rr["bot"].iloc[-1] - 100, rr["no_timing"].iloc[-1] - 100
+            txt = (f"Since 20 Nov: bot's choices **{a_:+.1f}%**, the same average crypto share "
+                   f"({rr['avg_in_crypto_pct'].iloc[0]:.0f}%) held every day without timing **{f_:+.1f}%** "
+                   f"({a_ - f_:+.1f} pts).")
+            if len(rs) > 1:
+                a2, f2 = rs["bot"].iloc[-1] - 100, rs["no_timing"].iloc[-1] - 100
+                txt += (f" Since {rs['date'].iloc[0]:%d %b} (faulty filter before 20 Nov): **{a2:+.1f}%** vs "
+                        f"**{f2:+.1f}%**.")
+            st.caption(txt + " The account line above uses the test exchange's own prices and balances, which "
+                       "had glitches (a reset on 2 Dec, Bitcoin shown about 44% too low on 23 Dec). This chart "
+                       "instead applies the bot's chosen shares to real daily prices, so it shows the value of "
+                       "the timing alone. Above 'no timing' = the timing helps.")
     if not ch.empty:
         moods = meta.get("crypto_moods", {})
         ch = ch.assign(mood=[moods.get(a, "") for a in ch["asset"]])
@@ -544,6 +575,27 @@ with tabs[5]:
                                             "return_pct": "Return", "reason": "Why sold"}),
                          hide_index=True, use_container_width=True,
                          column_config={"Return": st.column_config.NumberColumn(format="%+.1f%%")})
+    sc = load_csv("paper_stop_check.csv")
+    if not sc.empty:
+        sold_sc = sc[sc["status"] != "held"]
+        with st.expander(f"Did the 8% stop help? ({len(sc)} paper trades)"):
+            c = st.columns(3)
+            c[0].metric("Average trade", f"{sc['actual_pct'].mean():+.1f}%",
+                        f"S&P 500 same days {sc['sp500_pct'].mean():+.1f}%", delta_color="off", delta_arrow="off")
+            c[1].metric("Beat the S&P 500", f"{int((sc['actual_pct'] > sc['sp500_pct']).sum())} of {len(sc)}",
+                        delta_color="off", delta_arrow="off")
+            if len(sold_sc):
+                c[2].metric("Ideas sold by the stop", f"{sold_sc['actual_pct'].mean():+.1f}%",
+                            f"{sold_sc['kept_pct'].mean():+.1f}% if kept to today", delta_color="off", delta_arrow="off")
+            st.dataframe(sc.rename(columns={"stock": "Stock", "status": "Status", "days": "Days",
+                                            "actual_pct": "Actual", "kept_pct": "If kept, no stop",
+                                            "sp500_pct": "S&P same days"}),
+                         hide_index=True, use_container_width=True, column_config={
+                             c_: st.column_config.NumberColumn(format="%+.1f%%")
+                             for c_ in ("Actual", "If kept, no stop", "S&P same days")})
+            st.caption("In December's dip and rebound the stop sold ideas near their lows. In October it "
+                       "avoided bigger losses. A test on all 50 ideas since 7 Oct cannot tell yet whether the stop "
+                       "helps, so it stays at 8%.")
     t10 = load_csv("ideas_top10.csv")
     if not t10.empty:
         st.markdown(f"##### Today's top 10 · scan of {t10['scan_time'].iloc[0]}")
@@ -640,5 +692,9 @@ with tabs[7]:
             "- **Risk brake**: smaller trades after losses.\n"
             "- **pts**: percentage points; 5% vs 3% is 2 points apart.\n"
             "- **100 = start**: every line begins at 100, so 110 means +10%.")
+    notes = meta.get("notes") or []
+    if notes:
+        st.markdown("**What changed**\n\n" + "\n".join(
+            f"- **{pd.Timestamp(n['date']):%d %b %Y}**: {n['text']}" for n in notes))
     st.caption(f"Data snapshot: {meta.get('updated_at', 'n/a')} (Berlin time). Updated automatically after the "
                f"bot's evening checks.")
