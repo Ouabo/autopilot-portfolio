@@ -1,11 +1,11 @@
 rank,stock,trend,news,score,next_results,scan_time
-1,DIS,Strong,Neutral,0.82,01 Feb,2026-12-28 22:31
-2,CSCO,Strong,Positive,0.8,09 Feb,2026-12-28 22:31
-3,GILD,Strong,Positive,0.71,"08 Feb, after close",2026-12-28 22:31
-4,UPS,Strong,Positive,0.67,"26 Jan, after close",2026-12-28 22:31
-5,WMT,Strong,Positive,0.59,"18 Feb, after close",2026-12-28 22:31
-6,REGN,Strong,Neutral,0.58,"29 Jan, after close",2026-12-28 22:31
-7,CMCSA,Strong,Neutral,0.56,"28 Jan, after close",2026-12-28 22:31
-8,GE,Strong,Positive,0.55,"20 Jan, after close",2026-12-28 22:31
-9,MA,Strong,Slightly positive,0.53,"27 Jan, after close",2026-12-28 22:31
-10,V,Positive,Slightly positive,0.49,27 Jan,2026-12-28 22:31
+1,CSCO,Strong,Neutral,0.85,09 Feb,2026-12-29 22:31
+2,GILD,Strong,Positive,0.82,"08 Feb, after close",2026-12-29 22:31
+3,DIS,Strong,Neutral,0.75,01 Feb,2026-12-29 22:31
+4,REGN,Strong,Neutral,0.72,"29 Jan, after close",2026-12-29 22:31
+5,CMCSA,Strong,Negative,0.66,"28 Jan, after close",2026-12-29 22:31
+6,WMT,Strong,Positive,0.63,"18 Feb, after close",2026-12-29 22:31
+7,PGR,Strong,Positive,0.57,"01 Mar, after close",2026-12-29 22:31
+8,MA,Strong,Positive,0.56,"27 Jan, after close",2026-12-29 22:31
+9,PANW,Strong,Neutral,0.53,15 Feb,2026-12-29 22:31
+10,COP,Positive,Slightly positive,0.5,"03 Feb, after close",2026-12-29 22:31
