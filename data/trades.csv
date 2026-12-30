@@ -1,4 +1,9 @@
 time,account,asset,action
+2026-12-30 21:15,Stocks & ETFs,DBC,Sell
+2026-12-30 16:15,Stocks & ETFs,NVDA,Buy
+2026-12-30 16:15,Stocks & ETFs,DBC,Buy
+2026-12-30 16:15,Stocks & ETFs,QQQ,Buy
+2026-12-30 16:15,Stocks & ETFs,SPY,Buy
 2026-12-29 16:15,Stocks & ETFs,NVDA,Buy
 2026-12-29 16:15,Stocks & ETFs,DBC,Buy
 2026-12-29 16:15,Stocks & ETFs,QQQ,Buy
@@ -246,5 +251,3 @@ time,account,asset,action
 2026-10-05 18:08,Stocks & ETFs,SPY,Sell
 2026-10-05 15:30,Stocks & ETFs,QQQ,Sell
 2026-10-05 15:30,Stocks & ETFs,GLD,Buy
-2026-10-01 19:38,Stocks & ETFs,SPY,Buy
-2026-10-01 16:38,Stocks & ETFs,GLD,Sell
