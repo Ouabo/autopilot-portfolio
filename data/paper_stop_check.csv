@@ -1,23 +1,23 @@
 stock,status,days,actual_pct,kept_pct,sp500_pct
-UPS,sold by stop,8,-4.95,-1.68,-4.79
-AMGN,held,28,-1.71,-1.71,-0.93
-TSLA,sold by stop,5,-13.63,-7.27,-2.4
-LLY,sold by stop,14,-5.16,-3.92,-5.78
-PANW,sold by stop,8,12.19,32.56,-4.79
-REGN,held,22,0.8,0.8,1.05
-DIS,sold by stop,14,-4.86,3.64,-5.78
-EL,sold by stop,8,-6.84,-13.53,-4.79
-EOG,sold by stop,9,-10.04,-3.56,-4.54
-GILD,sold by stop,12,-7.59,-5.93,-5.61
-EMR,sold by stop,8,-7.07,-4.53,-4.79
-IBM,held,19,1.22,1.22,3.79
-CMCSA,held,19,4.39,4.39,3.79
-SNPS,sold by stop,11,0.48,-7.26,3.66
-FTNT,sold by stop,4,-3.02,25.64,-2.37
-AVGO,held,15,10.22,10.22,6.31
-CSCO,held,16,14.99,14.99,4.96
-ORCL,sold by stop,12,-2.5,-3.99,2.72
-HUM,held,14,8.91,8.91,5.15
-PANW,held,13,14.93,14.93,1.79
-FTNT,held,7,8.83,8.83,-0.66
-GILD,held,0,-1.07,-1.07,0.0
+UPS,sold by stop,8,-4.95,-2.02,-4.79
+AMGN,held,29,-2.24,-2.24,-1.77
+TSLA,sold by stop,5,-13.63,-6.68,-2.4
+LLY,sold by stop,14,-5.16,-4.82,-5.78
+PANW,sold by stop,8,12.19,30.34,-4.79
+REGN,held,23,-0.32,-0.32,0.19
+DIS,sold by stop,14,-4.86,2.31,-5.78
+EL,sold by stop,8,-6.84,-13.82,-4.79
+EOG,sold by stop,9,-10.04,-3.72,-4.54
+GILD,sold by stop,12,-7.59,-6.36,-5.61
+EMR,sold by stop,8,-7.07,-6.5,-4.79
+IBM,held,20,-1.04,-1.04,2.9
+CMCSA,held,20,4.02,4.02,2.9
+SNPS,sold by stop,11,0.48,-8.64,3.66
+FTNT,sold by stop,4,-3.02,24.97,-2.37
+AVGO,held,16,8.3,8.3,5.4
+CSCO,held,17,12.42,12.42,4.06
+ORCL,sold by stop,12,-2.5,-6.0,2.72
+HUM,held,15,8.27,8.27,4.25
+PANW,held,14,13.01,13.01,0.92
+FTNT,held,8,8.25,8.25,-1.5
+GILD,held,1,-1.52,-1.52,-0.85
